@@ -1,0 +1,7 @@
+openai
+langchain
+chromadb
+pandas
+numpy
+streamlit
+python-dotenv
