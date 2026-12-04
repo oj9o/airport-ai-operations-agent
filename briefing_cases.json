@@ -1,0 +1,308 @@
+{
+  "events": [
+    {
+      "id": "g01",
+      "flight": "DEMO101",
+      "field": "gate",
+      "observed_at": "2025-01-10T08:40:00Z",
+      "published_at": "2025-01-10T08:41:00Z",
+      "value": "A2"
+    },
+    {
+      "id": "g02",
+      "flight": "DEMO101",
+      "field": "gate",
+      "observed_at": "2025-01-10T09:05:00Z",
+      "published_at": "2025-01-10T09:12:00Z",
+      "value": "B6"
+    },
+    {
+      "id": "g03",
+      "flight": "DEMO101",
+      "field": "gate",
+      "observed_at": "2025-01-10T08:55:00Z",
+      "published_at": "2025-01-10T09:18:00Z",
+      "value": "A7"
+    },
+    {
+      "id": "g04",
+      "flight": "DEMO101",
+      "field": "gate",
+      "observed_at": "2025-01-10T09:05:00Z",
+      "published_at": "2025-01-10T09:22:00Z",
+      "value": "B8"
+    },
+    {
+      "id": "g05",
+      "flight": "DEMO101",
+      "field": "gate",
+      "observed_at": "2025-01-10T09:30:00Z",
+      "published_at": "2025-01-10T09:31:00Z",
+      "value": null
+    },
+    {
+      "id": "g06",
+      "flight": "DEMO101",
+      "field": "gate",
+      "observed_at": "2025-01-10T09:40:00Z",
+      "published_at": "2025-01-10T09:41:00Z",
+      "value": "C4"
+    },
+    {
+      "id": "g07",
+      "flight": "DEMO101",
+      "field": "gate",
+      "observed_at": "2025-01-10T09:40:00Z",
+      "published_at": "2025-01-10T09:41:00Z",
+      "value": "D4"
+    },
+    {
+      "id": "g08",
+      "flight": "DEMO101",
+      "field": "gate",
+      "observed_at": "2025-01-10T09:47:00Z",
+      "published_at": "2025-01-10T09:48:00Z",
+      "value": "C4"
+    },
+    {
+      "id": "g09",
+      "flight": "DEMO101",
+      "field": "gate",
+      "observed_at": "2025-01-10T09:47:00Z",
+      "published_at": "2025-01-10T09:48:00Z",
+      "value": "C4"
+    },
+    {
+      "id": "g10",
+      "flight": "DEMO202",
+      "field": "gate",
+      "observed_at": "2025-01-10T08:30:00Z",
+      "published_at": "2025-01-10T08:31:00Z",
+      "value": "T2"
+    },
+    {
+      "id": "s01",
+      "flight": "DEMO101",
+      "field": "boarding",
+      "observed_at": "2025-01-10T09:00:00Z",
+      "published_at": "2025-01-10T09:00:00Z",
+      "value": "waiting"
+    },
+    {
+      "id": "s02",
+      "flight": "DEMO101",
+      "field": "boarding",
+      "observed_at": "2025-01-10T09:24:00Z",
+      "published_at": "2025-01-10T09:25:00Z",
+      "value": "started"
+    }
+  ],
+  "cases": [
+    {
+      "id": "before-first-publication",
+      "query": {
+        "flight": "DEMO101",
+        "field": "gate",
+        "as_of": "2025-01-10T08:40:00Z"
+      },
+      "expected": {
+        "status": "unknown",
+        "value": null,
+        "evidence": []
+      }
+    },
+    {
+      "id": "first-publication",
+      "query": {
+        "flight": "DEMO101",
+        "field": "gate",
+        "as_of": "2025-01-10T08:41:00Z"
+      },
+      "expected": {
+        "status": "known",
+        "value": "A2",
+        "evidence": [
+          "g01"
+        ]
+      }
+    },
+    {
+      "id": "observed-but-unpublished",
+      "query": {
+        "flight": "DEMO101",
+        "field": "gate",
+        "as_of": "2025-01-10T09:08:00Z"
+      },
+      "expected": {
+        "status": "known",
+        "value": "A2",
+        "evidence": [
+          "g01"
+        ]
+      }
+    },
+    {
+      "id": "inclusive-cutoff",
+      "query": {
+        "flight": "DEMO101",
+        "field": "gate",
+        "as_of": "2025-01-10T09:12:00Z"
+      },
+      "expected": {
+        "status": "known",
+        "value": "B6",
+        "evidence": [
+          "g02"
+        ]
+      }
+    },
+    {
+      "id": "late-older-observation",
+      "query": {
+        "flight": "DEMO101",
+        "field": "gate",
+        "as_of": "2025-01-10T09:18:00Z"
+      },
+      "expected": {
+        "status": "known",
+        "value": "B6",
+        "evidence": [
+          "g02"
+        ]
+      }
+    },
+    {
+      "id": "corrected-value",
+      "query": {
+        "flight": "DEMO101",
+        "field": "gate",
+        "as_of": "2025-01-10T09:22:00Z"
+      },
+      "expected": {
+        "status": "known",
+        "value": "B8",
+        "evidence": [
+          "g04"
+        ]
+      }
+    },
+    {
+      "id": "withdrawn-value",
+      "query": {
+        "flight": "DEMO101",
+        "field": "gate",
+        "as_of": "2025-01-10T09:31:00Z"
+      },
+      "expected": {
+        "status": "withdrawn",
+        "value": null,
+        "evidence": [
+          "g05"
+        ]
+      }
+    },
+    {
+      "id": "tied-conflicting-sources",
+      "query": {
+        "flight": "DEMO101",
+        "field": "gate",
+        "as_of": "2025-01-10T09:41:00Z"
+      },
+      "expected": {
+        "status": "conflicting",
+        "value": null,
+        "evidence": [
+          "g06",
+          "g07"
+        ]
+      }
+    },
+    {
+      "id": "tied-agreeing-sources",
+      "query": {
+        "flight": "DEMO101",
+        "field": "gate",
+        "as_of": "2025-01-10T09:48:00Z"
+      },
+      "expected": {
+        "status": "known",
+        "value": "C4",
+        "evidence": [
+          "g08",
+          "g09"
+        ]
+      }
+    },
+    {
+      "id": "other-flight",
+      "query": {
+        "flight": "DEMO202",
+        "field": "gate",
+        "as_of": "2025-01-10T09:48:00Z"
+      },
+      "expected": {
+        "status": "known",
+        "value": "T2",
+        "evidence": [
+          "g10"
+        ]
+      }
+    },
+    {
+      "id": "unknown-flight",
+      "query": {
+        "flight": "DEMO303",
+        "field": "gate",
+        "as_of": "2025-01-10T10:00:00Z"
+      },
+      "expected": {
+        "status": "unknown",
+        "value": null,
+        "evidence": []
+      }
+    },
+    {
+      "id": "unreported-field",
+      "query": {
+        "flight": "DEMO101",
+        "field": "baggage",
+        "as_of": "2025-01-10T10:00:00Z"
+      },
+      "expected": {
+        "status": "unknown",
+        "value": null,
+        "evidence": []
+      }
+    },
+    {
+      "id": "boarding-before-release",
+      "query": {
+        "flight": "DEMO101",
+        "field": "boarding",
+        "as_of": "2025-01-10T09:24:00Z"
+      },
+      "expected": {
+        "status": "known",
+        "value": "waiting",
+        "evidence": [
+          "s01"
+        ]
+      }
+    },
+    {
+      "id": "boarding-at-release",
+      "query": {
+        "flight": "DEMO101",
+        "field": "boarding",
+        "as_of": "2025-01-10T09:25:00Z"
+      },
+      "expected": {
+        "status": "known",
+        "value": "started",
+        "evidence": [
+          "s02"
+        ]
+      }
+    }
+  ]
+}
