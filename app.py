@@ -1,4 +1,4 @@
-print("Airport AI Operations Assistant")
+print("Airport Operations Report Prototype")
 
 def generate_operational_summary(issue):
     summary = f"""
@@ -7,14 +7,14 @@ def generate_operational_summary(issue):
     Issue:
     {issue}
 
-    AI Recommendation:
+    Example follow-up checklist:
     - Notify airport operations teams
     - Inform passengers proactively
     - Monitor operational delays
     - Escalate if disruption increases
 
     Status:
-    AI-generated operational assistance completed.
+    Draft for review.
     """
 
     return summary
